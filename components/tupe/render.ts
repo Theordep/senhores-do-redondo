@@ -2,7 +2,6 @@
 import { GROUND, H, INV_TIME, PLAYER_X, W, rand, type Phase, type World } from "./config";
 import {
   drawBoss,
-  drawBubble,
   drawConta,
   drawGarcomPowerup,
   drawGarrafa,
@@ -13,8 +12,8 @@ import {
   drawTaca,
   drawWaiter,
   drawWings,
-  outlinedText,
 } from "./draw";
+import { drawBubble, outlinedText } from "../shared/canvas";
 
 export interface Assets {
   head: HTMLImageElement | null;

@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { H, W, newWorld, type DeathBy, type Flavor, type Phase } from "./game/config";
-import { deathBurst, jump, releaseJump, update, type Hooks } from "./game/engine";
-import { render } from "./game/render";
-import { Sfx } from "./game/sfx";
-import { deathQuote } from "./game/texts";
+import { H, W, newWorld, type DeathBy, type Flavor, type Phase } from "./config";
+import { deathBurst, jump, releaseJump, update, type Hooks } from "./engine";
+import { render } from "./render";
+import { Sfx } from "../shared/sfx";
+import Stage from "../shared/Stage";
+import AchievementsPanel from "../shared/AchievementsPanel";
+import { bindRunnerKeys, type RunnerActions } from "../shared/keyboard";
+import { deathQuote } from "./texts";
 import {
   ACHIEVEMENTS,
   ACH_BY_ID,
@@ -16,7 +19,7 @@ import {
   saveUnlocked,
   type StatEvent,
   type Stats,
-} from "./game/achievements";
+} from "./achievements";
 
 interface Result {
   score: number;
@@ -37,7 +40,7 @@ const STAT_KEY: Record<StatEvent, keyof Stats> = {
   chefao: "chefoes",
 };
 
-export default function Game() {
+export default function TupeGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [phase, setPhase] = useState<Phase>("menu");
   const [result, setResult] = useState<Result | null>(null);
@@ -47,12 +50,7 @@ export default function Game() {
   const [unlocked, setUnlocked] = useState<string[]>([]);
 
   const sfxRef = useRef<Sfx | null>(null);
-  const actionsRef = useRef({
-    press: () => {},
-    release: () => {},
-    duck: (_on: boolean) => {},
-    start: () => {},
-  });
+  const actionsRef = useRef<RunnerActions>({ press() {}, release() {}, duck() {}, start() {} });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -188,58 +186,20 @@ export default function Game() {
     };
     raf = requestAnimationFrame(frame);
 
-    const isJumpKey = (k: string) => k === "Space" || k === "ArrowUp" || k === "KeyW";
-    const isDuckKey = (k: string) => k === "ArrowDown" || k === "KeyS";
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("button, summary, input") && (e.code === "Space" || e.code === "Enter")) return;
-      if (isJumpKey(e.code)) {
-        e.preventDefault();
-        if (!e.repeat) press();
-      } else if (isDuckKey(e.code)) {
-        e.preventDefault();
-        duck(true);
-      } else if (e.code === "Enter" && phaseNow !== "playing") {
-        press();
+    const unbindKeys = bindRunnerKeys(
+      actionsRef.current,
+      () => phaseNow === "playing",
+      () => {
+        world.holdDuck = false;
+        world.holdJump = false;
       }
-    };
-    const onKeyUp = (e: KeyboardEvent) => {
-      if (isJumpKey(e.code)) release();
-      else if (isDuckKey(e.code)) duck(false);
-    };
-    const onBlur = () => {
-      world.holdDuck = false;
-      world.holdJump = false;
-    };
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("keyup", onKeyUp);
-    window.addEventListener("blur", onBlur);
+    );
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("keyup", onKeyUp);
-      window.removeEventListener("blur", onBlur);
+      unbindKeys();
     };
   }, []);
-
-  // --- toque / mouse no palco --------------------------------------------
-  const touchStartY = useRef<number | null>(null);
-  const onPointerDown = (e: React.PointerEvent) => {
-    if ((e.target as HTMLElement).closest("button")) return;
-    touchStartY.current = e.clientY;
-    actionsRef.current.press();
-  };
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (touchStartY.current !== null && e.clientY - touchStartY.current > 30) actionsRef.current.duck(true);
-  };
-  const onPointerUp = () => {
-    if (touchStartY.current !== null) {
-      actionsRef.current.release();
-      actionsRef.current.duck(false);
-    }
-    touchStartY.current = null;
-  };
 
   const toggleMute = () => {
     const sfx = sfxRef.current;
@@ -264,61 +224,17 @@ export default function Game() {
     }
   };
 
-  const achievementsPanel = (
-    <details className="panel ach-panel">
-      <summary>
-        <h2>
-          CONQUISTAS {unlocked.length}/{ACHIEVEMENTS.length}
-        </h2>
-      </summary>
-      <ul className="ach-grid">
-        {ACHIEVEMENTS.map((a) => {
-          const got = unlocked.includes(a.id);
-          return (
-            <li key={a.id} className={got ? "ach got" : "ach"}>
-              <span className="ach-icon" aria-hidden>
-                {got ? a.icon : "🔒"}
-              </span>
-              <span>
-                <b>{a.title}</b>
-                <small>{a.desc}</small>
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-    </details>
-  );
-
   return (
     <section>
-      <p className="rotate-hint">📱 Vira o celular de lado pra jogar melhor</p>
-      <div
-        className="stage"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onContextMenu={(e) => e.preventDefault()}
-      >
-        <canvas ref={canvasRef} width={W} height={H} aria-label="Jogo Tupe Run" />
-        <button className="mute" onClick={toggleMute} aria-label={muted ? "Ligar som" : "Desligar som"}>
-          {muted ? "🔇" : "🔊"}
-        </button>
-        <button
-          className="duck-btn"
-          aria-label="Abaixar"
-          onPointerDown={(e) => {
-            e.stopPropagation();
-            actionsRef.current.duck(true);
-          }}
-          onPointerUp={() => actionsRef.current.duck(false)}
-          onPointerLeave={() => actionsRef.current.duck(false)}
-          onPointerCancel={() => actionsRef.current.duck(false)}
-        >
-          ⬇
-        </button>
-      </div>
+      <Stage
+        canvasRef={canvasRef}
+        actionsRef={actionsRef}
+        label="Jogo Tupe Run"
+        width={W}
+        height={H}
+        muted={muted}
+        onToggleMute={toggleMute}
+      />
 
       {phase === "over" && result ? (
         <div className="panel" aria-live="polite">
@@ -397,7 +313,7 @@ export default function Game() {
         </div>
       )}
 
-      {achievementsPanel}
+      <AchievementsPanel list={ACHIEVEMENTS} unlocked={unlocked} />
     </section>
   );
 }

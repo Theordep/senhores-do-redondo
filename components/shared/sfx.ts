@@ -90,4 +90,24 @@ export class Sfx {
   achievement() {
     [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.1, "triangle", 0.05, undefined, i * 0.06));
   }
+  /** golinho de cerveja */
+  gulp() {
+    this.tone(620, 0.06, "sine", 0.06, 300);
+    this.tone(540, 0.07, "sine", 0.05, 260, 0.07);
+  }
+  /** trombone triste: "uóm uóm uóm uóóóm" */
+  sad() {
+    [392, 370, 349].forEach((f, i) => this.tone(f, 0.28, "sawtooth", 0.045, f * 0.97, i * 0.3));
+    this.tone(330, 0.9, "sawtooth", 0.045, 300, 0.9);
+  }
+  /** algo fugindo rápido */
+  whoosh() {
+    this.noise(0.35, 0.06, 2600);
+    this.tone(300, 0.3, "triangle", 0.03, 1200);
+  }
+  /** rebatida */
+  bonk() {
+    this.tone(180, 0.09, "square", 0.05, 600);
+    this.noise(0.08, 0.06, 3000);
+  }
 }

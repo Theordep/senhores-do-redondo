@@ -130,11 +130,52 @@ kbd {
 .ach b { display: block; font-size: 14px; }
 .ach small { color: var(--muted); font-size: 12px; }
 
+.back {
+  display: inline-block; color: var(--green); font-size: 13px; letter-spacing: 0.08em;
+  text-decoration: none; text-transform: uppercase;
+}
+.back:hover, .back:focus-visible { color: var(--gold); }
+
+/* hub */
+.hub-grid {
+  list-style: none; padding: 0; margin: 24px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+}
+.card {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  height: 100%; padding: 22px 18px;
+  background: var(--panel); border: 2px solid var(--line); border-radius: 14px;
+  color: var(--text); text-decoration: none;
+  transition: transform .12s ease, border-color .12s ease;
+}
+a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: var(--gold); outline: none; }
+.card-face {
+  width: 96px; height: 96px; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center; font-size: 48px;
+  background: #0006; border: 3px solid var(--gold);
+}
+.card-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-who { color: var(--green); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.card-title {
+  font-family: var(--font-pixel), monospace; font-size: 14px; line-height: 1.5;
+  color: var(--gold); text-shadow: 2px 2px 0 var(--red);
+}
+.card-sub { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.card-best { color: var(--green); font-size: 13px; font-weight: 700; }
+.card-play {
+  margin-top: auto; padding-top: 6px;
+  font-family: var(--font-pixel), monospace; font-size: 11px; color: var(--text);
+}
+.card.soon { opacity: .5; border-style: dashed; }
+.card.soon .card-face { border-color: var(--line); }
+
 /* celular deitado: jogo cabe inteiro na tela */
 @media (max-height: 520px) {
   .page { padding-top: 6px; }
   .header { margin-bottom: 6px; }
+  .header { position: relative; }
   .header .kicker, .header .sub { display: none; }
+  .header .back { position: absolute; left: 0; top: 4px; font-size: 11px; }
   .header h1 { font-size: 16px; margin: 2px 0 4px; text-shadow: 2px 2px 0 var(--red); }
   .stage { max-width: calc((100svh - 46px) * 3); margin: 0 auto; }
 }

@@ -5,8 +5,8 @@ import "./globals.css";
 const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-pixel" });
 
 export const metadata: Metadata = {
-  title: "Tupe Run — Senhores do Redondo",
-  description: "A saga do ketchup que não abre e do Mundial que não existe.",
+  title: { template: "%s — Senhores do Redondo", default: "Senhores do Redondo" },
+  description: "Os minigames oficiais (e nada oficiais) dos Senhores do Redondo.",
 };
 
 export const viewport: Viewport = {

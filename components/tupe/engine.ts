@@ -24,7 +24,7 @@ import {
 } from "./config";
 import { BOSS_W, FLAVOR_SPLAT } from "./draw";
 import type { StatEvent } from "./achievements";
-import type { Sfx } from "./sfx";
+import type { Sfx } from "../shared/sfx";
 import {
   ABERTO_TEXTS,
   BOSS_DEFEAT,
