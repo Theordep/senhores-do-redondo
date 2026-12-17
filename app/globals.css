@@ -111,6 +111,25 @@ kbd {
   border-radius: 6px; padding: 1px 6px; font-size: 13px; color: var(--text);
 }
 
+.ach-panel summary { cursor: pointer; list-style: none; }
+.ach-panel summary::-webkit-details-marker { display: none; }
+.ach-panel summary h2 { margin: 0; display: inline; }
+.ach-panel summary::after { content: " ▸"; color: var(--muted); }
+.ach-panel[open] summary::after { content: " ▾"; }
+.ach-grid {
+  list-style: none; padding: 0; margin: 14px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px;
+}
+.ach {
+  display: flex; gap: 10px; align-items: center;
+  background: rgba(0,0,0,.25); border-radius: 10px; padding: 10px 12px;
+  opacity: .55;
+}
+.ach.got { opacity: 1; outline: 1px solid var(--gold); }
+.ach-icon { font-size: 24px; }
+.ach b { display: block; font-size: 14px; }
+.ach small { color: var(--muted); font-size: 12px; }
+
 /* celular deitado: jogo cabe inteiro na tela */
 @media (max-height: 520px) {
   .page { padding-top: 6px; }

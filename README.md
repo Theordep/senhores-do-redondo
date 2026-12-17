@@ -3,6 +3,16 @@
 Endless runner do grupo **Senhores do Redondo**. O Tupe corre pulando sachês gigantes de ketchup (fechados, claro)
 e passa por taças imaginárias do Mundial que somem toda vez que ele chega perto.
 
+## O que tem no jogo
+
+- **Obstáculos:** sachês de ketchup, mostarda e maionese (no chão e voando), garrafa de ketchup lacrada,
+  placas ("MUNDIAL 0", "COPA RIO NÃO CONTA"...) e a conta do restaurante voando.
+- **Taça imaginária do Mundial:** some quando você chega perto. Mundiais: sempre 0.
+- **Power-up do garçom:** pega no ar e, por 6 segundos, o garçom abre tudo que aparecer na frente.
+- **Fases:** restaurante → estádio vazio → sala de troféus vazia (a cada 700 pontos, e depois repete).
+- **Sachê Chefão:** a cada 1000 pontos. Desvie de tudo que ele jogar até o garçom vir abrir ele.
+- **Conquistas bobas:** 12 no total, salvas no navegador de cada um.
+
 ## Rodar local
 
 ```bash
@@ -19,20 +29,17 @@ Abre http://localhost:3000
 
 ## Subir na Vercel
 
-Opção 1 – pelo GitHub:
-1. Cria um repositório no GitHub e sobe esta pasta.
-2. Em vercel.com → "Add New Project" → importa o repositório → Deploy. Não precisa configurar nada.
+Já está configurado (`vercel.json`). Todo push na `main` publica sozinho.
 
-Opção 2 – pela linha de comando:
-```bash
-npx vercel        # preview
-npx vercel --prod # produção
-```
+## Onde mexer
 
-## Arquivos
+| O quê | Arquivo |
+| --- | --- |
+| Textos da zoeira (frases, placas, propagandas, frases de morte) | `components/game/texts.ts` |
+| Conquistas | `components/game/achievements.ts` |
+| Dificuldade, tempo do power-up, pontos por fase/chefão | `components/game/config.ts` |
+| Quais obstáculos aparecem e quando | `components/game/engine.ts` (função `spawn`) |
+| Desenhos (cenários, sachês, garçom, chefão) | `components/game/draw.ts` |
+| Tela, botões, painéis | `components/Game.tsx` |
 
-- `components/Game.tsx` – o jogo inteiro (canvas, física, desenhos, sons, textos da zoeira)
-- `public/tupe-head.png` – rosto do Tupe recortado de `fotos/imagem_do_tupe.jpeg`
-- `scripts/crop-face.mjs` – script que gera o recorte (`node scripts/crop-face.mjs`)
-
-Os textos da zoeira ficam no topo de `components/Game.tsx` (`TACA_TEXTS`, `MILESTONE_TEXTS`, `DEATH_QUOTES`, `FLYING_QUOTES`).
+O rosto do Tupe é `public/tupe-head.png`, recortado da foto original por `scripts/crop-face.mjs`.

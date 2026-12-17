@@ -1,0 +1,93 @@
+// Sons gerados na hora com WebAudio (sem arquivos)
+
+export class Sfx {
+  ctx: AudioContext | null = null;
+  muted = false;
+  private noiseBuf: AudioBuffer | null = null;
+
+  ensure() {
+    if (!this.ctx) {
+      const AC =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === "suspended") void this.ctx.resume();
+  }
+
+  tone(freq: number, dur: number, type: OscillatorType = "square", vol = 0.05, slideTo?: number, delay = 0) {
+    if (this.muted || !this.ctx) return;
+    const t0 = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    gain.gain.setValueAtTime(vol, t0);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain).connect(this.ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.02);
+  }
+
+  noise(dur: number, vol = 0.08, cutoff = 1200, delay = 0) {
+    if (this.muted || !this.ctx) return;
+    if (!this.noiseBuf) {
+      const len = this.ctx.sampleRate;
+      this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const data = this.noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
+    const t0 = this.ctx.currentTime + delay;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuf;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = cutoff;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(vol, t0);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(filter).connect(gain).connect(this.ctx.destination);
+    src.start(t0);
+    src.stop(t0 + dur + 0.02);
+  }
+
+  jump() {
+    this.tone(480, 0.13, "square", 0.04, 900);
+  }
+  die() {
+    this.tone(320, 0.55, "sawtooth", 0.06, 50);
+    this.tone(160, 0.6, "square", 0.03, 40, 0.05);
+  }
+  poof() {
+    this.tone(1400, 0.3, "triangle", 0.05, 220);
+  }
+  point() {
+    this.tone(880, 0.07, "square", 0.03);
+    this.tone(1320, 0.1, "square", 0.03, undefined, 0.07);
+  }
+  powerup() {
+    [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.12, "square", 0.04, undefined, i * 0.07));
+  }
+  splat() {
+    this.noise(0.18, 0.09, 900);
+    this.tone(200, 0.12, "square", 0.03, 70);
+  }
+  bigSplat() {
+    this.noise(0.6, 0.14, 700);
+    this.tone(140, 0.5, "sawtooth", 0.05, 40);
+  }
+  shoot() {
+    this.tone(260, 0.12, "square", 0.035, 120);
+  }
+  boss() {
+    [196, 185, 175, 165].forEach((f, i) => this.tone(f, 0.22, "sawtooth", 0.05, undefined, i * 0.2));
+  }
+  stage() {
+    this.tone(660, 0.12, "triangle", 0.05);
+    this.tone(990, 0.2, "triangle", 0.05, undefined, 0.12);
+  }
+  achievement() {
+    [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.1, "triangle", 0.05, undefined, i * 0.06));
+  }
+}
