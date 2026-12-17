@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.playwright-mcp
+
+# fotos originais (o site usa só public/tupe-head.png)
+fotos/
