@@ -212,3 +212,23 @@ a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: 
   font-family: var(--font-pixel), monospace; font-size: 13px; color: #b8221a; line-height: 1.5;
 }
 .receipt-foot { text-align: center; margin: 0; color: #666; font-size: 11px; font-style: italic; }
+
+/* jogos em primeira pessoa (AWP do Vovô) */
+.stage.fps { max-width: 960px; margin: 0 auto; cursor: crosshair; background: #000; }
+.stage.fps canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+.fps-pad { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .fps-pad {
+    display: flex; flex-direction: column; gap: 8px;
+    position: absolute; right: 10px; bottom: 10px;
+  }
+  .fps-pad button {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.35); color: #fff;
+    font-size: 22px; touch-action: none;
+  }
+  .fps-pad button.fire { width: 68px; height: 68px; background: rgba(224,53,42,.55); }
+}
+@media (max-height: 520px) {
+  .stage.fps { max-width: calc((100svh - 46px) * 16 / 9); }
+}

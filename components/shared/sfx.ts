@@ -120,6 +120,47 @@ export class Sfx {
     this.tone(1568, 0.06, "triangle", 0.04);
     this.tone(2093, 0.18, "triangle", 0.04, undefined, 0.06);
   }
+  /** tiro de AWP: "PAAAU" */
+  awp() {
+    this.noise(0.5, 0.2, 2400);
+    this.noise(0.25, 0.16, 400);
+    this.tone(90, 0.35, "sawtooth", 0.07, 35);
+  }
+  /** ferrolho: tic-tac */
+  bolt() {
+    this.noise(0.04, 0.08, 4000, 0.35);
+    this.tone(700, 0.04, "square", 0.03, 400, 0.38);
+    this.noise(0.05, 0.08, 3000, 0.62);
+    this.tone(500, 0.05, "square", 0.03, 900, 0.64);
+  }
+  /** zoom da luneta */
+  zoom() {
+    this.tone(1800, 0.03, "square", 0.025);
+  }
+  /** pente vazio / recarga */
+  reload() {
+    this.noise(0.06, 0.07, 2500);
+    this.noise(0.06, 0.07, 2500, 0.9);
+    this.tone(400, 0.06, "square", 0.03, 800, 1.6);
+  }
+  /** flash estourando + o zumbido */
+  flashbang(blind: number) {
+    this.noise(0.15, 0.18, 5000);
+    if (blind > 0) this.tone(3600, Math.max(0.6, blind), "sine", 0.05 * Math.min(1, blind), 3500, 0.1);
+  }
+  /** pino da flash */
+  ping() {
+    this.tone(2400, 0.05, "triangle", 0.03);
+  }
+  /** latido */
+  bark() {
+    this.tone(420, 0.09, "sawtooth", 0.06, 260);
+    this.tone(380, 0.12, "sawtooth", 0.05, 220, 0.14);
+  }
+  /** resmungo do Vitu */
+  grumble() {
+    this.tone(110, 0.25, "sawtooth", 0.035, 90);
+  }
   /** rebatida */
   bonk() {
     this.tone(180, 0.09, "square", 0.05, 600);

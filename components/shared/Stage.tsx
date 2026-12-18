@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type RefObject } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import type { RunnerActions } from "./keyboard";
 
 /** controle por toque dos jogos de mira: recebe o x lógico (0..width) do dedo */
@@ -21,10 +21,25 @@ interface Props {
   height: number;
   muted: boolean;
   onToggleMute(): void;
+  /** classe extra no palco (ex.: "fps") */
+  className?: string;
+  /** botões próprios do jogo, por cima do canvas */
+  children?: ReactNode;
 }
 
 /** Palco do jogo: canvas + controles de toque + botão de som (e de abaixar, nos runners) */
-export default function Stage({ canvasRef, actionsRef, pointer, label, width, height, muted, onToggleMute }: Props) {
+export default function Stage({
+  canvasRef,
+  actionsRef,
+  pointer,
+  label,
+  width,
+  height,
+  muted,
+  onToggleMute,
+  className,
+  children,
+}: Props) {
   const touchStartY = useRef<number | null>(null);
   const held = useRef(false);
 
@@ -69,7 +84,7 @@ export default function Stage({ canvasRef, actionsRef, pointer, label, width, he
     <>
       <p className="rotate-hint">📱 Vira o celular de lado pra jogar melhor</p>
       <div
-        className="stage"
+        className={className ? `stage ${className}` : "stage"}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -95,6 +110,7 @@ export default function Stage({ canvasRef, actionsRef, pointer, label, width, he
             ⬇
           </button>
         )}
+        {children}
       </div>
     </>
   );

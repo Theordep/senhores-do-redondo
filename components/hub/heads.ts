@@ -2,9 +2,14 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Foto do Raul, se já existir em public/raul-head.png (gera com `node scripts/crop-face.mjs`).
- * Roda no build (as páginas são estáticas), então é só subir a foto que ela aparece.
+ * Devolve "/arquivo" se ele existir em public/ (roda no build, as páginas são estáticas).
+ * Serve pros rostos (gerados com `node scripts/crop-face.mjs`) e pros áudios opcionais.
  */
+export function publicAsset(file: string): string | null {
+  return existsSync(join(process.cwd(), "public", file)) ? `/${file}` : null;
+}
+
+/** foto do Raul, se já existir em public/raul-head.png */
 export function raulHead(): string | null {
-  return existsSync(join(process.cwd(), "public", "raul-head.png")) ? "/raul-head.png" : null;
+  return publicAsset("raul-head.png");
 }

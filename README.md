@@ -6,6 +6,7 @@ Minigames do grupo **Senhores do Redondo**. A página inicial (`/`) é um menu c
 | --- | --- | --- |
 | **Tupe Run** 🍅 | `/tupe` | O Tupe pula sachês de ketchup fechados e corre atrás de um Mundial que some quando ele chega perto. |
 | **Picanha e Cervejinha** 🥩 | `/raul` | O Raul corre atrás da picanha prometida. Quando alcança, ela vira acém, depois ovo, depois "programa em estudo"... |
+| **AWP do Vovô** 🎯 | `/vitu` | O Vitu de AWP na mão, ranzinza, enquanto o Pedro trolla e o Raul joga a flash errada. |
 | **Taxa das Blusinhas** 📦 | `/blusinhas` | O Raul defende os pacotes da gringa dos Leões da Receita. No fim vem a conta e "valeu a pena pela democracia". |
 
 ## Tupe Run
@@ -45,6 +46,29 @@ Minigames do grupo **Senhores do Redondo**. A página inicial (`/`) é um menu c
 - **8 conquistas.**
 - **Controles:** ← → (ou A D) andam, Espaço (segurando) atira. No celular, segura o dedo na tela: o Raul vai até o
   dedo e atira sozinho.
+
+## AWP do Vovô
+
+- **Primeira pessoa estilo anos 90** (raycasting no canvas, sem biblioteca), num mapa original, o `de_redondo`.
+- **Só AWP:** um tiro e acabou. Na luneta a mira treme, e treme mais quanto mais **ranzinza** o Vitu estiver.
+  Agachar firma a mão, mas agachado por mais de 4 segundos vem a **dor nas costas**.
+- **Ranzinza** sobe com tudo que irrita o Vitu. Chegou em 100%, ele quita do Discord (fim de jogo).
+  **Whey** e **frango com batata-doce** acalmam. **F** fuma um cigarrinho (acalma, mas não atira enquanto fuma) e o
+  **verdinho** escondido no mapa dá uma brisa (mira passeando devagar, tela meio verde).
+- **Quem aparece:** o **Pidão** ("dropa uma arma aí"), a **Call Errada** (bagunça o radar), o **Pedro** trollando
+  com faquinha e o **Raul** jogando **flash errada** (vire a cara ou derrube ele antes). A **Melhor do Time** está do
+  seu lado e carrega a partida (não atira nela). Os inimigos vão entrando aos poucos durante o round, sempre por
+  onde o Vitu não está olhando. Quando o Raul cega: "AH, RAUL, TÁ TIRANDO, TIOZÃO".
+- **Chefão a cada 5 rounds:** o **SARSICHA**, um vira-lata caramelo com soundboard que pula e grita sem parar.
+  O grito é o áudio `public/para-com-isso-salsicha-meme-made-with-Voicemod.mp3` (ou `public/sarsicha.mp3`, se
+  existir); sem nenhum dos dois, a voz sai do sintetizador do navegador.
+- **Janelinha do Discord** com as reclamações do Vitu a cada abate ("no meu tempo isso era headshot").
+- **9 conquistas.**
+- **Controles:** WASD anda, mouse mira, clique atira, botão direito (ou E) luneta, R recarrega, C agacha, F fuma,
+  Esc pausa.
+  No celular: lado esquerdo anda, lado direito olha e tem botões de atirar, luneta e agachar.
+- **Rostos:** `public/vitu-head.png` (Vitu, na janelinha do Discord), `public/raul-head.png` e, se existir,
+  `public/pedro-head.png`.
 
 ## Rodar local
 
@@ -90,6 +114,9 @@ Se o arquivo de um rosto não existir, o jogo usa um rosto desenhado. A pasta `f
 | Tela e painéis | `components/tupe/TupeGame.tsx` | `components/raul/RaulGame.tsx` | `components/blusinhas/BlusinhasGame.tsx` |
 
 O Taxa das Blusinhas reaproveita o Raul, o Leão e a estrela desenhados em `components/raul/draw.ts`.
+
+O AWP do Vovô fica em `components/vitu/`: `config.ts` (números e o mapa), `texts.ts` (falas), `engine.ts` (regras),
+`camera.ts` (raios e projeção), `textures.ts` (paredes e bonecos), `render.ts` (tela) e `VituGame.tsx` (controles).
 
 O que os jogos usam junto (sons, palco com controles de toque, teclado, painel de conquistas) fica em `components/shared/`.
 O menu é `app/page.tsx`; pra adicionar um jogo novo, crie `app/<nome>/page.tsx` e um cartão lá.

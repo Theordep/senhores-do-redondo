@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BestBadge from "@/components/hub/BestBadge";
-import { raulHead } from "@/components/hub/heads";
+import { publicAsset, raulHead } from "@/components/hub/heads";
 
 interface GameCard {
   href: string;
@@ -40,6 +40,15 @@ export default function Hub() {
       face: raulHead(),
       fallback: "📦",
       bestKey: "blusinhas-best",
+    },
+    {
+      href: "/vitu",
+      title: "AWP DO VOVÔ",
+      who: "Vitu",
+      tagline: "Um tiro, uma reclamação. E o Raul jogando a flash errada.",
+      face: publicAsset("vitu-head.png"),
+      fallback: "🎯",
+      bestKey: "vitu-best",
     },
   ];
 
