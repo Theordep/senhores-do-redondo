@@ -181,3 +181,34 @@ a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: 
 }
 
 .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; opacity: .7; }
+
+/* cupom fiscal do Taxa das Blusinhas */
+.receipt {
+  max-width: 420px;
+  margin: 16px auto;
+  padding: 18px 18px 14px;
+  background: #f7f3e8;
+  color: #222;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  /* borda serrilhada de papel de impressora */
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 12px 51% repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 12px 51% repeat-x;
+}
+.receipt-head { text-align: center; font-weight: 700; margin: 4px 0 12px; letter-spacing: .5px; }
+.receipt-head small { font-weight: 400; color: #666; font-size: 11px; }
+.receipt dl { margin: 0; }
+.receipt dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.receipt dt { color: #444; }
+.receipt dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.receipt .sep { border-top: 1px dashed #999; margin: 6px 0; padding: 0; }
+.receipt .total dt, .receipt .total dd { color: #b8221a; font-size: 15px; font-weight: 800; }
+.receipt-sign {
+  text-align: center; margin: 16px 0 2px;
+  font-family: var(--font-pixel), monospace; font-size: 13px; color: #b8221a; line-height: 1.5;
+}
+.receipt-foot { text-align: center; margin: 0; color: #666; font-size: 11px; font-style: italic; }

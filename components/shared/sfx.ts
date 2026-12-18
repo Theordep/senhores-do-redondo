@@ -105,6 +105,21 @@ export class Sfx {
     this.noise(0.35, 0.06, 2600);
     this.tone(300, 0.3, "triangle", 0.03, 1200);
   }
+  /** tirinho de estrela */
+  pew() {
+    this.tone(1100, 0.07, "square", 0.018, 1700);
+  }
+  /** mordida do Leão */
+  chomp() {
+    this.tone(150, 0.08, "square", 0.06, 90);
+    this.tone(130, 0.1, "square", 0.05, 70, 0.1);
+    this.noise(0.1, 0.06, 1500, 0.02);
+  }
+  /** caixa registradora (pacote chegou) */
+  ching() {
+    this.tone(1568, 0.06, "triangle", 0.04);
+    this.tone(2093, 0.18, "triangle", 0.04, undefined, 0.06);
+  }
   /** rebatida */
   bonk() {
     this.tone(180, 0.09, "square", 0.05, 600);

@@ -6,6 +6,7 @@ Minigames do grupo **Senhores do Redondo**. A página inicial (`/`) é um menu c
 | --- | --- | --- |
 | **Tupe Run** 🍅 | `/tupe` | O Tupe pula sachês de ketchup fechados e corre atrás de um Mundial que some quando ele chega perto. |
 | **Picanha e Cervejinha** 🥩 | `/raul` | O Raul corre atrás da picanha prometida. Quando alcança, ela vira acém, depois ovo, depois "programa em estudo"... |
+| **Taxa das Blusinhas** 📦 | `/blusinhas` | O Raul defende os pacotes da gringa dos Leões da Receita. No fim vem a conta e "valeu a pena pela democracia". |
 
 ## Tupe Run
 
@@ -31,6 +32,20 @@ Minigames do grupo **Senhores do Redondo**. A página inicial (`/`) é um menu c
   quando morre.
 - **12 conquistas.**
 
+## Taxa das Blusinhas
+
+- **Tiro pra cima:** o Raul anda pela calçada e atira estrelinhas do partido nos Leões da Receita.
+- **Pacotes de paraquedas:** blusinha, capinha, "tênis Naique", presente das crianças... Se chegarem inteiros, é ponto.
+- **Mordida do Leão:** os leões mergulham pra morder os pacotes. Cada mordida cobra imposto de importação (20%),
+  ICMS (17%, por dentro) e o despacho dos Correios (R$ 15) do limite do cartão. Se o limite acabar, fim de jogo.
+- **Boletos:** os leões jogam boletos no Raul. Três boletos e acabou (dá pra acertar o boleto com a estrela pra pagar).
+- **Power-ups:** FAZ O L (tiro triplo) e o 13º salário (devolve um coração).
+- **Ondas** com o nome da taxa nova da vez e, a cada 4, o **Leãozão do Imposto Seletivo**.
+- **No fim:** o cupom fiscal com tudo que ele pagou, assinado "Valeu a pena pela democracia."
+- **8 conquistas.**
+- **Controles:** ← → (ou A D) andam, Espaço (segurando) atira. No celular, segura o dedo na tela: o Raul vai até o
+  dedo e atira sozinho.
+
 ## Rodar local
 
 ```bash
@@ -40,7 +55,7 @@ npm run dev
 
 Abre http://localhost:3000
 
-**Controles (nos dois jogos):** Espaço / ↑ / toque pula (segurar = pulo mais alto); ↓ / deslizar pra baixo / botão ⬇ abaixa.
+**Controles dos jogos de corrida:** Espaço / ↑ / toque pula (segurar = pulo mais alto); ↓ / deslizar pra baixo / botão ⬇ abaixa.
 
 ## Subir na Vercel
 
@@ -65,14 +80,16 @@ Se o arquivo de um rosto não existir, o jogo usa um rosto desenhado. A pasta `f
 
 ## Onde mexer
 
-| O quê | Tupe Run | Picanha e Cervejinha |
-| --- | --- | --- |
-| Textos da zoeira | `components/tupe/texts.ts` | `components/raul/texts.ts` |
-| Conquistas | `components/tupe/achievements.ts` | `components/raul/achievements.ts` |
-| Dificuldade e números | `components/tupe/config.ts` | `components/raul/config.ts` |
-| Obstáculos e regras | `components/tupe/engine.ts` | `components/raul/engine.ts` |
-| Desenhos | `components/tupe/draw.ts` | `components/raul/draw.ts` |
-| Tela e painéis | `components/tupe/TupeGame.tsx` | `components/raul/RaulGame.tsx` |
+| O quê | Tupe Run | Picanha e Cervejinha | Taxa das Blusinhas |
+| --- | --- | --- | --- |
+| Textos da zoeira | `components/tupe/texts.ts` | `components/raul/texts.ts` | `components/blusinhas/texts.ts` |
+| Conquistas | `components/tupe/achievements.ts` | `components/raul/achievements.ts` | `components/blusinhas/achievements.ts` |
+| Dificuldade e números | `components/tupe/config.ts` | `components/raul/config.ts` | `components/blusinhas/config.ts` |
+| Regras | `components/tupe/engine.ts` | `components/raul/engine.ts` | `components/blusinhas/engine.ts` |
+| Desenhos | `components/tupe/draw.ts` | `components/raul/draw.ts` | `components/blusinhas/draw.ts` |
+| Tela e painéis | `components/tupe/TupeGame.tsx` | `components/raul/RaulGame.tsx` | `components/blusinhas/BlusinhasGame.tsx` |
 
-O que os dois usam junto (sons, palco, teclado, painel de conquistas) fica em `components/shared/`.
+O Taxa das Blusinhas reaproveita o Raul, o Leão e a estrela desenhados em `components/raul/draw.ts`.
+
+O que os jogos usam junto (sons, palco com controles de toque, teclado, painel de conquistas) fica em `components/shared/`.
 O menu é `app/page.tsx`; pra adicionar um jogo novo, crie `app/<nome>/page.tsx` e um cartão lá.

@@ -32,6 +32,15 @@ export default function Hub() {
       fallback: "🥩",
       bestKey: "raul-best",
     },
+    {
+      href: "/blusinhas",
+      title: "TAXA DAS BLUSINHAS",
+      who: "Raul",
+      tagline: "Defenda as blusinhas do Leão da Receita. Valeu a pena pela democracia.",
+      face: raulHead(),
+      fallback: "📦",
+      bestKey: "blusinhas-best",
+    },
   ];
 
   return (

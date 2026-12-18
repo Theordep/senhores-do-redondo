@@ -3,9 +3,19 @@
 import { useRef, type RefObject } from "react";
 import type { RunnerActions } from "./keyboard";
 
+/** controle por toque dos jogos de mira: recebe o x lógico (0..width) do dedo */
+export interface PointerControls {
+  down(x: number): void;
+  move(x: number): void;
+  up(): void;
+}
+
 interface Props {
   canvasRef: RefObject<HTMLCanvasElement | null>;
-  actionsRef: RefObject<RunnerActions>;
+  /** runners: tocar pula, deslizar pra baixo abaixa (e mostra o botão ⬇) */
+  actionsRef?: RefObject<RunnerActions>;
+  /** jogos de mira: segurar o dedo move e atira */
+  pointer?: PointerControls;
   label: string;
   width: number;
   height: number;
@@ -13,22 +23,44 @@ interface Props {
   onToggleMute(): void;
 }
 
-/** Palco do jogo: canvas + toque (tocar pula, deslizar pra baixo abaixa) + botões de som e abaixar */
-export default function Stage({ canvasRef, actionsRef, label, width, height, muted, onToggleMute }: Props) {
+/** Palco do jogo: canvas + controles de toque + botão de som (e de abaixar, nos runners) */
+export default function Stage({ canvasRef, actionsRef, pointer, label, width, height, muted, onToggleMute }: Props) {
   const touchStartY = useRef<number | null>(null);
+  const held = useRef(false);
+
+  const logicalX = (e: React.PointerEvent) => {
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0) return width / 2;
+    return ((e.clientX - rect.left) / rect.width) * width;
+  };
 
   const onPointerDown = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest("button")) return;
+    if (pointer) {
+      held.current = true;
+      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+      pointer.down(logicalX(e));
+      return;
+    }
     touchStartY.current = e.clientY;
-    actionsRef.current.press();
+    actionsRef?.current.press();
   };
   const onPointerMove = (e: React.PointerEvent) => {
-    if (touchStartY.current !== null && e.clientY - touchStartY.current > 30) actionsRef.current.duck(true);
+    if (pointer) {
+      if (held.current) pointer.move(logicalX(e));
+      return;
+    }
+    if (touchStartY.current !== null && e.clientY - touchStartY.current > 30) actionsRef?.current.duck(true);
   };
   const onPointerUp = () => {
+    if (pointer) {
+      if (held.current) pointer.up();
+      held.current = false;
+      return;
+    }
     if (touchStartY.current !== null) {
-      actionsRef.current.release();
-      actionsRef.current.duck(false);
+      actionsRef?.current.release();
+      actionsRef?.current.duck(false);
     }
     touchStartY.current = null;
   };
@@ -48,19 +80,21 @@ export default function Stage({ canvasRef, actionsRef, label, width, height, mut
         <button className="mute" onClick={onToggleMute} aria-label={muted ? "Ligar som" : "Desligar som"}>
           {muted ? "🔇" : "🔊"}
         </button>
-        <button
-          className="duck-btn"
-          aria-label="Abaixar"
-          onPointerDown={(e) => {
-            e.stopPropagation();
-            actionsRef.current.duck(true);
-          }}
-          onPointerUp={() => actionsRef.current.duck(false)}
-          onPointerLeave={() => actionsRef.current.duck(false)}
-          onPointerCancel={() => actionsRef.current.duck(false)}
-        >
-          ⬇
-        </button>
+        {!pointer && actionsRef && (
+          <button
+            className="duck-btn"
+            aria-label="Abaixar"
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              actionsRef.current.duck(true);
+            }}
+            onPointerUp={() => actionsRef.current.duck(false)}
+            onPointerLeave={() => actionsRef.current.duck(false)}
+            onPointerCancel={() => actionsRef.current.duck(false)}
+          >
+            ⬇
+          </button>
+        )}
       </div>
     </>
   );
