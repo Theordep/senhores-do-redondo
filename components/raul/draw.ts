@@ -18,6 +18,32 @@ function skyGradient(ctx: Ctx, stops: [number, string][]) {
   ctx.fillRect(0, 0, W, GROUND);
 }
 
+/** estrela de 5 pontas (a do partido) */
+export function starPath(ctx: Ctx, x: number, y: number, r: number, rot = 0) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + rot + (i * Math.PI) / 5;
+    const rr = i % 2 ? r * 0.44 : r;
+    ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+  }
+  ctx.closePath();
+}
+
+/** bandeira vermelha com a estrela branca, presa num mastro à esquerda */
+function starFlag(ctx: Ctx, x: number, y: number, w: number, h: number, wave: number) {
+  ctx.fillStyle = "#c8261d";
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.quadraticCurveTo(x + w / 2, y + wave, x + w, y);
+  ctx.lineTo(x + w, y + h);
+  ctx.quadraticCurveTo(x + w / 2, y + h + wave, x, y + h);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  starPath(ctx, x + w / 2, y + h / 2 + wave / 2, h * 0.32);
+  ctx.fill();
+}
+
 // ---------------------------------------------------------------------------
 // Fase 1: churrasco no quintal (só tem linguiça)
 // ---------------------------------------------------------------------------
@@ -43,6 +69,12 @@ function drawQuintal(ctx: Ctx, scroll: number, time: number, font: string) {
     ctx.fillStyle = "rgba(40,60,80,.55)";
     ctx.fillRect(x + 22, 150 - h + 60, 22, 20);
     ctx.fillRect(x + 100, 150 - h + 60, 22, 20);
+    // bandeira no telhado (toda casa da rua tem uma)
+    if (i % 2 === 0) {
+      ctx.fillStyle = "#5a4636";
+      ctx.fillRect(x + 74, 150 - h - 22, 2, 30);
+      starFlag(ctx, x + 76, 150 - h - 22, 24, 16, Math.sin(time * 3 + i) * 2);
+    }
   });
 
   // muro
@@ -79,6 +111,12 @@ function drawQuintal(ctx: Ctx, scroll: number, time: number, font: string) {
       ctx.fillStyle = c;
       ctx.fillRect(cx + sway, 130, 26, k % 2 ? 30 : 22);
       ctx.fillRect(cx - 5 + sway, 130, 36, 8);
+      if (k === 0) {
+        // a camisa de domingo
+        ctx.fillStyle = "#fff";
+        starPath(ctx, cx + 13 + sway, 142, 6);
+        ctx.fill();
+      }
     });
   });
 
@@ -185,7 +223,7 @@ function drawAcougue(ctx: Ctx, scroll: number, time: number, font: string) {
     ctx.textBaseline = "middle";
     ctx.fillText("PICANHA ... 1 RIM", bx + 12, 148);
     ctx.fillText("ACÉM .... MEIO RIM", bx + 12, 168);
-    ctx.fillText("OVO .... 10X S/JUROS", bx + 12, 188);
+    ctx.fillText("OVO .... 13X S/JUROS", bx + 12, 188);
     ctx.fillStyle = "#f2c14e";
     ctx.font = `6px ${font}`;
     ctx.fillText("* preço sujeito a imposto novo", bx + 12, 203);
@@ -285,6 +323,12 @@ function drawBrasilia(ctx: Ctx, scroll: number, time: number, font: string) {
     ctx.textBaseline = "middle";
     ctx.fillText("PROGRAMA PICANHA", fx + 137, 165 + wave);
     ctx.fillText("EM ESTUDO", fx + 137, 179 + wave);
+    // bandeirinhas no topo dos mastros
+    ctx.fillStyle = "#5a4636";
+    ctx.fillRect(fx, 122, 3, 30);
+    ctx.fillRect(fx + 270, 122, 3, 30);
+    starFlag(ctx, fx + 3, 122, 26, 18, Math.sin(time * 3) * 3);
+    starFlag(ctx, fx + 273, 122, 26, 18, Math.sin(time * 3 + 1) * 3);
   });
 
   // chão de terra vermelha
@@ -296,9 +340,125 @@ function drawBrasilia(ctx: Ctx, scroll: number, time: number, font: string) {
   tiled(scroll, 1, 70, (x, i) => ctx.fillRect(x + (i % 4) * 9, GROUND + 14 + (i % 3) * 10, 10, 3));
 }
 
+// ---------------------------------------------------------------------------
+// Fase 4: ato contra o fascismo hipotético
+// ---------------------------------------------------------------------------
+const PLACAS = [
+  "FORA|FASCISMO",
+  "(HIPOTÉTICO)",
+  "NÃO|PASSARÁ",
+  "(NUNCA VEIO)",
+  "SALVEI A|DEMOCRACIA",
+  "DE NOVO",
+  "O AMOR|VENCEU",
+  "CADÊ A|PICANHA?",
+];
+
+function drawAto(ctx: Ctx, scroll: number, time: number, font: string) {
+  skyGradient(ctx, [
+    [0, "#8fa6bd"],
+    [1, "#d9dde0"],
+  ]);
+
+  // prédios
+  tiled(scroll, 0.12, 160, (x, i) => {
+    const h = 90 + ((i * 53) % 70);
+    ctx.fillStyle = i % 2 ? "#9aa3ab" : "#838d96";
+    ctx.fillRect(x, 200 - h, 120, h + 30);
+    ctx.fillStyle = "rgba(40,55,70,.35)";
+    for (let r = 0; r < h / 22 - 1; r++)
+      for (let c = 0; c < 4; c++) ctx.fillRect(x + 12 + c * 27, 212 - h + r * 22, 14, 12);
+  });
+
+  // carro de som
+  tiled(scroll, 0.3, 1100, (x) => {
+    const tx = x + 420;
+    ctx.fillStyle = "#e9e4d6";
+    ctx.fillRect(tx, 140, 230, 78);
+    ctx.fillStyle = "#b8322a";
+    ctx.fillRect(tx + 230, 168, 54, 50);
+    ctx.fillStyle = "rgba(160,215,235,.9)";
+    ctx.fillRect(tx + 248, 174, 30, 18);
+    ctx.fillStyle = "#222";
+    for (const k of [40, 190, 258]) {
+      ctx.beginPath();
+      ctx.arc(tx + k, 220, 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // caixas de som
+    ctx.fillStyle = "#2a2a2a";
+    ctx.fillRect(tx + 10, 108, 34, 32);
+    ctx.fillRect(tx + 186, 108, 34, 32);
+    ctx.fillStyle = "#555";
+    const thump = 1 + Math.abs(Math.sin(time * 9)) * 0.15;
+    for (const k of [27, 203]) {
+      ctx.beginPath();
+      ctx.arc(tx + k, 124, 10 * thump, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#b8322a";
+    ctx.font = `8px ${font}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("ATO CONTRA O", tx + 115, 160);
+    ctx.fillText("FASCISMO", tx + 115, 176);
+    ctx.font = `6px ${font}`;
+    ctx.fillStyle = "#555";
+    ctx.fillText("(hipotético)", tx + 115, 192);
+    ctx.fillStyle = "#c8261d";
+    starPath(ctx, tx + 115, 206, 7);
+    ctx.fill();
+  });
+
+  // multidão de camisa vermelha, com bandeiras e plaquinhas
+  // (mais apagada, pra não sumir com os obstáculos)
+  ctx.globalAlpha = 0.7;
+  tiled(scroll, 0.45, 44, (x, i) => {
+    const jump = Math.abs(Math.sin(time * 5 + i * 1.7)) * 3;
+    const by = 240 - jump + (i % 2) * 4;
+    ctx.fillStyle = ["#a8453d", "#8f3a33", "#b5514a"][Math.abs(i) % 3];
+    ctx.beginPath();
+    ctx.roundRect(x + 6, by, 22, 40, 7);
+    ctx.fill();
+    ctx.fillStyle = ["#e2ae86", "#b98361", "#8a5a3c", "#f0c8a4"][Math.abs(i * 7) % 4];
+    ctx.beginPath();
+    ctx.arc(x + 17, by - 7, 8, 0, Math.PI * 2);
+    ctx.fill();
+    if (i % 4 === 0) {
+      ctx.fillStyle = "#5a4636";
+      ctx.fillRect(x + 26, by - 56, 2, 56);
+      starFlag(ctx, x + 28, by - 56, 30, 20, Math.sin(time * 4 + i) * 3);
+    } else if (i % 4 === 2) {
+      const [l1, l2] = PLACAS[Math.abs(i >> 1) % PLACAS.length].split("|");
+      ctx.fillStyle = "#5a4636";
+      ctx.fillRect(x + 16, by - 30, 2, 30);
+      ctx.fillStyle = "#fbf7ea";
+      ctx.fillRect(x - 16, by - 52, 66, 24);
+      ctx.fillStyle = "#b8322a";
+      ctx.font = `5px ${font}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      if (l2) {
+        ctx.fillText(l1, x + 17, by - 44);
+        ctx.fillText(l2, x + 17, by - 36);
+      } else ctx.fillText(l1, x + 17, by - 40);
+    }
+  });
+  ctx.globalAlpha = 1;
+
+  // asfalto
+  ctx.fillStyle = "#4a4d52";
+  ctx.fillRect(0, GROUND, W, H - GROUND);
+  ctx.fillStyle = "#6a6e74";
+  ctx.fillRect(0, GROUND, W, 4);
+  ctx.fillStyle = "#e9c84a";
+  tiled(scroll, 1, 80, (x) => ctx.fillRect(x, GROUND + 22, 40, 4));
+}
+
 export function drawStage(ctx: Ctx, stage: number, scroll: number, time: number, font: string) {
   if (stage === 1) drawAcougue(ctx, scroll, time, font);
   else if (stage === 2) drawBrasilia(ctx, scroll, time, font);
+  else if (stage === 3) drawAto(ctx, scroll, time, font);
   else drawQuintal(ctx, scroll, time, font);
 }
 
@@ -533,6 +693,47 @@ export function drawFazL(ctx: Ctx, cx: number, cy: number, t: number, font: stri
   lHand(ctx, -3, 8, 0.85);
   ctx.restore();
   outlinedText(ctx, "FAZ O L", cx, cy + 30, 6, "#ffd54a", font);
+}
+
+/** o fascismo hipotético: um lençol tracejado, meio transparente, que nunca fez nada com ninguém */
+export function drawFantasma(ctx: Ctx, x: number, y: number, w: number, h: number, t: number, font: string) {
+  const cx = x + w / 2;
+  const flicker = 0.45 + Math.sin(t * 7) * 0.15 + Math.sin(t * 2.3) * 0.1;
+  ctx.save();
+  ctx.globalAlpha = flicker;
+  ctx.fillStyle = "#e6e9f2";
+  ctx.strokeStyle = "#3a3f55";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(x, y + h);
+  ctx.lineTo(x, y + w / 2);
+  ctx.arc(cx, y + w / 2, w / 2, Math.PI, 0);
+  ctx.lineTo(x + w, y + h);
+  // barra ondulada do lençol
+  const waves = 4;
+  for (let k = 0; k < waves; k++) {
+    const x1 = x + w - (k + 0.5) * (w / waves);
+    const x2 = x + w - (k + 1) * (w / waves);
+    ctx.quadraticCurveTo(x1, y + h - 8 + Math.sin(t * 6 + k) * 3, x2, y + h);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // olhos de "?"
+  ctx.fillStyle = "#3a3f55";
+  ctx.font = `10px ${font}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("?", cx - 8, y + w / 2);
+  ctx.fillText("?", cx + 8, y + w / 2);
+  ctx.beginPath();
+  ctx.ellipse(cx, y + w / 2 + 12, 4, 3, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  outlinedText(ctx, "FASCISMO", cx, y - 18, 6, "#d7dbe8", font);
+  outlinedText(ctx, "HIPOTÉTICO", cx, y - 8, 6, "#d7dbe8", font);
 }
 
 // ---------------------------------------------------------------------------
@@ -855,13 +1056,7 @@ export function drawRaul(
     const sx = x + w * 0.55;
     const sy = y + h * 0.34;
     ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const a = -Math.PI / 2 + (i * Math.PI) / 5;
-      const r = i % 2 ? 2.4 : 5.5;
-      ctx.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r);
-    }
-    ctx.closePath();
+    starPath(ctx, sx, sy, 5.5);
     ctx.fill();
   };
 
@@ -919,13 +1114,15 @@ export function drawRaul(
   ctx.restore();
 
   if (dead) {
+    // viu estrelas (do partido, claro)
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 1.5;
+    ctx.fillStyle = "#e0352a";
     for (let i = 0; i < 3; i++) {
       const a = deadT * 5 + (i * Math.PI * 2) / 3;
-      ctx.fillStyle = "#ffe066";
-      ctx.font = "14px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("★", headX + Math.cos(a) * 28, headY - headR - 6 + Math.sin(a) * 6);
+      starPath(ctx, headX + Math.cos(a) * 28, headY - headR - 6 + Math.sin(a) * 6, 7, deadT * 3);
+      ctx.fill();
+      ctx.stroke();
     }
   }
 }

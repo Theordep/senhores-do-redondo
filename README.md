@@ -21,9 +21,15 @@ Minigames do grupo **Senhores do Redondo**. A página inicial (`/`) é um menu c
   ("Ano que vem!", "Tá em estudo!") e, quando finalmente é alcançada, vira outra coisa: acém → ovo → programa em estudo
   → grupo de trabalho → osso → imposto. Depois vem a próxima promessa. Picanhas comidas: sempre 0.
 - **Obstáculos:** boletos (no chão), placas de imposto novo, o Leão da Receita voando e pacotes taxados.
-- **Power-up FAZ O L:** por 5 segundos tudo que encostar é rebatido ("É FAKE NEWS!", "CULPA DO GOVERNO ANTERIOR!").
-- **Fases:** churrasco sem picanha → açougue → Brasília.
-- **10 conquistas.**
+- **Power-up FAZ O L:** por 5 segundos tudo que encostar é rebatido ("É FAKE NEWS!", "CULPA DO GOVERNO ANTERIOR!"),
+  com rastro de estrelinhas vermelhas.
+- **Fascismo hipotético:** um fantasma tracejado e meio transparente. Encostar nele "salva a democracia" (+50) e logo
+  embaixo aparece a verdade: "(era um poste)", "(não tinha ninguém)"... Ele nunca machuca, porque não existe.
+- **Fases:** churrasco sem picanha → açougue → Brasília → ato contra o fascismo hipotético (multidão de vermelho,
+  carro de som, bandeiras com estrela e muito mais fantasma).
+- **Estrela do partido** espalhada por tudo: camisa do Raul, bandeiras nos telhados, menu e as estrelas que ele vê
+  quando morre.
+- **12 conquistas.**
 
 ## Rodar local
 
@@ -48,8 +54,14 @@ Os rostos ficam em `public/<nome>-head.png` e são recortados das fotos por:
 node scripts/crop-face.mjs <foto> <nome> <left> <top> <largura> <altura>
 ```
 
-Se `public/raul-head.png` não existir, o jogo do Raul usa um rosto desenhado. É só gerar o arquivo e subir que a foto
-aparece no jogo e no menu. A pasta `fotos/` não vai pro git.
+Exemplos:
+
+```bash
+node scripts/crop-face.mjs fotos/imagem_do_tupe.jpeg tupe 270 370 840 960
+node scripts/crop-face.mjs fotos/raul-foto1.jpeg raul 360 1030 660 1030
+```
+
+Se o arquivo de um rosto não existir, o jogo usa um rosto desenhado. A pasta `fotos/` não vai pro git, só os recortes.
 
 ## Onde mexer
 

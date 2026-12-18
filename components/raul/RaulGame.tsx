@@ -30,6 +30,7 @@ interface Result {
   cervejas: number;
   boletos: number;
   rebatidos: number;
+  fascismos: number;
   quote: string;
   isRecord: boolean;
   newAch: string[];
@@ -134,6 +135,7 @@ export default function RaulGame({ headSrc }: { headSrc: string | null }) {
         cervejas: world.cervejas,
         boletos: world.boletos,
         rebatidos: world.rebatidos,
+        fascismos: world.fascismos,
         quote: deathQuote(by),
         isRecord,
         newAch: [...runNew],
@@ -203,6 +205,8 @@ export default function RaulGame({ headSrc }: { headSrc: string | null }) {
     if (!result) return;
     const text = `Fiz ${result.score} pontos no PICANHA E CERVEJINHA 🥩🍺 e a picanha virou ${
       result.ultima ? result.ultima.toLowerCase() : "promessa"
+    }${
+      result.fascismos > 0 ? `, mas derrotei ${result.fascismos} fascismo${result.fascismos > 1 ? "s" : ""} hipotético${result.fascismos > 1 ? "s" : ""}` : ""
     }. Picanhas comidas: 0. Joga aí:`;
     const url = window.location.href;
     try {
@@ -271,6 +275,12 @@ export default function RaulGame({ headSrc }: { headSrc: string | null }) {
               <small>Boletos pulados</small>
               <b>{result.boletos}</b>
             </div>
+            {result.fascismos > 0 && (
+              <div className="stat">
+                <small>Fascismos hipotéticos derrotados</small>
+                <b>{result.fascismos}</b>
+              </div>
+            )}
             {result.rebatidos > 0 && (
               <div className="stat">
                 <small>&quot;É fake news!&quot; gritados</small>
@@ -301,7 +311,8 @@ export default function RaulGame({ headSrc }: { headSrc: string | null }) {
             <li>💨 Quando você chega perto, ela foge. Uma hora ela deixa... e vira outra coisa.</li>
             <li>🧾 Pule os boletos e os impostos novos. Abaixe pro Leão da Receita e pros pacotes taxados.</li>
             <li>🤟 Pegue o FAZ O L no ar: por alguns segundos tudo que encostar é fake news.</li>
-            <li>🏛️ O cenário muda: churrasco sem picanha → açougue → Brasília.</li>
+            <li>👻 Encoste no FASCISMO HIPOTÉTICO pra salvar a democracia. Ele nunca machuca ninguém (porque não existe).</li>
+            <li>🏛️ O cenário muda: churrasco sem picanha → açougue → Brasília → ato contra o fascismo hipotético.</li>
           </ul>
           {best > 0 && (
             <p style={{ marginTop: 12 }}>

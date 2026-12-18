@@ -11,7 +11,7 @@ export const MAX_SPEED = 1000;
 
 /** segundos do power-up "Faz o L" */
 export const L_TIME = 5;
-/** pontos por fase (quintal → açougue → Brasília → repete) */
+/** pontos por fase (quintal → açougue → Brasília → ato → repete) */
 export const STAGE_LEN = 700;
 
 /** quanto a picanha se aproxima por cervejinha / por obstáculo pulado (distância vai de 0 a 1) */
@@ -23,7 +23,7 @@ export const GAP_DRIFT = 0.01;
 export const GAP_FLEE = 0.28;
 
 export type Phase = "menu" | "playing" | "over";
-export type Kind = "boleto" | "imposto" | "leao" | "pacote" | "cerveja" | "fazol";
+export type Kind = "boleto" | "imposto" | "leao" | "pacote" | "cerveja" | "fazol" | "fantasma";
 export type DeathBy = "boleto" | "imposto" | "leao" | "pacote";
 export type RevealKind = "acem" | "ovo" | "papel" | "osso" | "nota";
 
@@ -55,6 +55,8 @@ export interface Particle {
   max: number;
   color: string;
   size: number;
+  /** desenha como estrelinha em vez de quadradinho */
+  star?: boolean;
 }
 
 export interface Popup {
@@ -115,6 +117,7 @@ export interface World {
   cervejas: number;
   boletos: number;
   rebatidos: number;
+  fascismos: number;
   alcancadas: number;
   ultimaRevelacao: number;
   // estado
@@ -161,6 +164,7 @@ export function newWorld(): World {
     cervejas: 0,
     boletos: 0,
     rebatidos: 0,
+    fascismos: 0,
     alcancadas: 0,
     ultimaRevelacao: -1,
     lastMilestone: 0,
@@ -180,4 +184,4 @@ export function newWorld(): World {
 
 export const rand = (a: number, b: number) => a + Math.random() * (b - a);
 export const pick = <T,>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)];
-export const isPickup = (k: Kind) => k === "cerveja" || k === "fazol";
+export const isPickup = (k: Kind) => k === "cerveja" || k === "fazol" || k === "fantasma";

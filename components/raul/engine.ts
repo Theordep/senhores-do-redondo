@@ -30,7 +30,9 @@ import type { StatEvent } from "./achievements";
 import {
   BEER_TEXTS,
   BOLETO_TEXTS,
+  FASCISMO_TEXTS,
   FLEE_TEXTS,
+  HIPOTETICO_TEXTS,
   IMPOSTO_TEXTS,
   L_TEXTS,
   MILESTONE_TEXTS,
@@ -81,9 +83,10 @@ function make(kind: Kind, x: number, y: number, w: number, h: number, extra: Par
   };
 }
 
-function burst(w: World, x: number, y: number, color: string, n: number, power = 1) {
+function burst(w: World, x: number, y: number, color: string, n: number, power = 1, star = false) {
   for (let i = 0; i < n; i++) {
     w.particles.push({
+      star,
       x,
       y,
       vx: rand(-260, 260) * power,
@@ -91,7 +94,7 @@ function burst(w: World, x: number, y: number, color: string, n: number, power =
       life: 0,
       max: rand(0.4, 0.9),
       color: Math.random() < 0.75 ? color : "#ffffff",
-      size: rand(2, 5),
+      size: star ? rand(4, 7) : rand(2, 5),
     });
   }
 }
@@ -109,6 +112,12 @@ function spawn(w: World): number {
   if (s > 150 && w.inv <= 0 && Math.random() < 0.06) {
     w.obstacles.push(make("fazol", x, GROUND - 132, 40, 40));
     return 0;
+  }
+
+  // fascismo hipotético (no ato aparece muito mais, claro)
+  if (s > 100 && Math.random() < (w.stage === 3 ? 0.24 : 0.08)) {
+    w.obstacles.push(make("fantasma", x, GROUND - 114, 44, 52, { extraVx: -90 }));
+    return 30;
   }
 
   const r = Math.random();
@@ -283,6 +292,7 @@ export function update(w: World, dt: number, phase: Phase, h: Hooks) {
       popup(w, `FASE ${absStage + 1} · ${STAGE_NAMES[w.stage]}`, W / 2, 170, "#ffe066", 14, 2.4);
       h.sfx.stage();
       if (absStage >= 2) h.unlock("brasilia");
+      if (absStage >= 3) h.unlock("ato");
     }
 
     // jogador
@@ -298,6 +308,21 @@ export function update(w: World, dt: number, phase: Phase, h: Hooks) {
     }
 
     updatePromessa(w, dt, h);
+
+    // rastro de estrelinhas no "Faz o L"
+    if (w.inv > 0 && Math.random() < dt * 18) {
+      w.particles.push({
+        star: true,
+        x: PLAYER_X + rand(0, 30),
+        y: p.y - rand(30, 80),
+        vx: -w.speed * rand(0.3, 0.6),
+        vy: rand(-220, -80),
+        life: 0,
+        max: rand(0.4, 0.7),
+        color: Math.random() < 0.7 ? "#e0352a" : "#ffffff",
+        size: rand(4, 6),
+      });
+    }
 
     w.nextSpawn -= w.speed * dt;
     if (w.nextSpawn <= 0) {
@@ -321,6 +346,7 @@ export function update(w: World, dt: number, phase: Phase, h: Hooks) {
       o.x -= (w.speed + o.extraVx) * dt;
       if (o.kind === "leao" || o.kind === "pacote") o.y = o.baseY + Math.sin(w.time * 6 + o.seed) * 4;
       if (o.kind === "fazol") o.y = o.baseY + Math.sin(w.time * 4 + o.seed) * 6;
+      if (o.kind === "fantasma") o.y = o.baseY + Math.sin(w.time * 3 + o.seed) * 8;
 
       if (isPickup(o.kind)) {
         if (!overlaps(o, -4)) continue;
@@ -332,6 +358,17 @@ export function update(w: World, dt: number, phase: Phase, h: Hooks) {
           if (w.cervejas % 4 === 1) popup(w, pick(BEER_TEXTS), o.x + o.w / 2, o.y - 24, "#ffd54a", 9, 1);
           h.sfx.gulp();
           h.event("cerveja");
+        } else if (o.kind === "fantasma") {
+          // vitória heroica contra algo que não estava lá
+          w.fascismos++;
+          w.score += 50;
+          w.shake = 4;
+          burst(w, o.x + o.w / 2, o.y + o.h / 2, "#e0352a", 16, 0.8, true);
+          popup(w, pick(FASCISMO_TEXTS), W / 2, 112, "#ff6b5e", 13, 1.6);
+          popup(w, pick(HIPOTETICO_TEXTS), o.x + o.w / 2, o.y - 6, "#d7dbe8", 8, 1.6, 20);
+          h.sfx.whoosh();
+          h.sfx.point();
+          if (w.fascismos >= 10) h.unlock("antifa-hipotetico");
         } else {
           w.inv = L_TIME;
           popup(w, pick(L_TEXTS), W / 2, 112, "#ff6b5e", 13, 1.8);

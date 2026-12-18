@@ -15,6 +15,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: "contribuinte", icon: "🧾", title: "Contribuinte Exemplar", desc: "Pulou 40 boletos numa partida." },
   { id: "cervejeiro", icon: "🍺", title: "Cervejeiro", desc: "Pegou 100 cervejinhas, somando tudo." },
   { id: "brasilia", icon: "🏛️", title: "Passeio em Brasília", desc: "Chegou na fase de Brasília." },
+  { id: "antifa-hipotetico", icon: "👻", title: "Herói da Democracia", desc: "Derrotou 10 fascismos hipotéticos numa partida." },
+  { id: "ato", icon: "⭐", title: "Foi no Ato", desc: "Chegou no ato contra o fascismo hipotético." },
   { id: "mil", icon: "💯", title: "Mil e Nenhuma Picanha", desc: "Fez 1000 pontos. Picanhas comidas: 0." },
   { id: "militante", icon: "🚩", title: "Militante", desc: "Jogou 20 partidas. Não desiste nunca." },
 ];

@@ -3,6 +3,7 @@ import { GROUND, H, L_TIME, W, rand, type Obstacle, type Phase, type World } fro
 import {
   drawBoleto,
   drawCerveja,
+  drawFantasma,
   drawFazL,
   drawImposto,
   drawLeao,
@@ -11,6 +12,7 @@ import {
   drawRaul,
   drawRevealed,
   drawStage,
+  starPath,
 } from "./draw";
 import { PROM_Y, TALK_X } from "./engine";
 import { REVEALS, TALK_LINES } from "./texts";
@@ -36,6 +38,7 @@ function drawObstacle(ctx: CanvasRenderingContext2D, o: Obstacle, t: number, fon
   const cy = o.y + o.h / 2;
   if (o.kind === "cerveja") return drawCerveja(ctx, cx, cy, t);
   if (o.kind === "fazol") return drawFazL(ctx, cx, cy, t, font);
+  if (o.kind === "fantasma") return drawFantasma(ctx, o.x, o.y, o.w, o.h, t + o.seed, font);
 
   const flying = o.kind === "leao" || o.kind === "pacote";
   if (!o.knocked) groundShadow(ctx, cx, flying ? o.w / 2.5 : o.w / 1.8, flying ? 0.18 : 0.3);
@@ -122,14 +125,21 @@ export function render(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement,
   const dead = phase === "over";
   if (phase !== "menu") drawPromessa(ctx, w, phase, FONT);
 
-  for (const o of w.obstacles) drawObstacle(ctx, o, w.time, FONT);
+  for (const o of w.obstacles) {
+    // no fim de jogo o fascismo hipotético some (nunca esteve lá)
+    if (dead && o.kind === "fantasma") continue;
+    drawObstacle(ctx, o, w.time, FONT);
+  }
 
   drawRaul(ctx, w.player, a.head, dead, w.deadT, dead ? 0 : w.inv, w.time);
 
   for (const pt of w.particles) {
     ctx.globalAlpha = 1 - pt.life / pt.max;
     ctx.fillStyle = pt.color;
-    ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
+    if (pt.star) {
+      starPath(ctx, pt.x, pt.y, pt.size, pt.life * 6);
+      ctx.fill();
+    } else ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
   }
   ctx.globalAlpha = 1;
 
@@ -152,8 +162,11 @@ export function render(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement,
       outlinedText(ctx, `Promessas alcançadas: ${w.alcancadas}`, 16, hy, 8, "#a9bcae", FONT, "left");
       hy += 18;
     }
-    if (w.cervejas > 0) {
-      outlinedText(ctx, `🍺 ${w.cervejas}`, 16, hy, 8, "#ffd54a", FONT, "left");
+    if (w.cervejas > 0 || w.fascismos > 0) {
+      const parts = [];
+      if (w.cervejas > 0) parts.push(`🍺 ${w.cervejas}`);
+      if (w.fascismos > 0) parts.push(`👻 ${w.fascismos}`);
+      outlinedText(ctx, parts.join("   "), 16, hy, 8, "#ffd54a", FONT, "left");
       hy += 18;
     }
     if (w.inv > 0 && !dead) {
@@ -194,7 +207,16 @@ export function render(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement,
     ctx.fillStyle = "rgba(0,0,0,.4)";
     ctx.fillRect(0, 0, W, H);
     outlinedText(ctx, "PICANHA E CERVEJINHA", W / 2, 104, 26, "#f2c14e", FONT);
-    drawPicanha(ctx, W / 2, 236 + Math.sin(w.time * 3) * 4, 0.9, true);
+    // a estrela por trás da picanha prometida
+    const my = 236 + Math.sin(w.time * 3) * 4;
+    glow(ctx, W / 2, my, 80, "rgba(230,50,40,A)", 0.5);
+    ctx.fillStyle = "#c8261d";
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 3;
+    starPath(ctx, W / 2, my, 62, Math.sin(w.time) * 0.08);
+    ctx.fill();
+    ctx.stroke();
+    drawPicanha(ctx, W / 2, my, 0.9, true);
     outlinedText(ctx, "Corra atrás da picanha prometida. Ela tá logo ali.", W / 2, 148, 10, "#f3ead6", FONT);
     ctx.globalAlpha = 0.6 + Math.sin(w.time * 4) * 0.4;
     outlinedText(ctx, "ESPAÇO ou TOQUE pra começar", W / 2, 190, 12, "#ffffff", FONT);

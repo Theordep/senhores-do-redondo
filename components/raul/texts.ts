@@ -39,6 +39,8 @@ export const REBATE_TEXTS = [
   "ISSO É NARRATIVA!",
   "FOI O CONGRESSO!",
   "PRINT FORA DE CONTEXTO!",
+  "ESSE BOLETO É FASCISTA!",
+  "ISSO É ATAQUE À DEMOCRACIA!",
 ];
 
 export const BEER_TEXTS = ["Cervejinha!", "Gelada!", "Essa foi prometida!", "Pelo menos isso"];
@@ -49,11 +51,34 @@ export const MILESTONE_TEXTS = [
   "Faltou pouco, companheiro",
   "O importante é a narrativa",
   "Daqui a pouco chega",
+  "Cuidado: fascismo à vista (hipoteticamente)",
+  "A estrela brilha, a picanha some",
 ];
 
-export const L_TEXTS = ["FAZ O L!", "FAZ O L! NADA ME ATINGE", "MODO MILITÂNCIA"];
+export const L_TEXTS = ["FAZ O L!", "FAZ O L! NADA ME ATINGE", "MODO MILITÂNCIA", "ESTRELA NO PEITO!"];
 
-export const STAGE_NAMES = ["CHURRASCO SEM PICANHA", "AÇOUGUE", "BRASÍLIA"];
+export const STAGE_NAMES = ["CHURRASCO SEM PICANHA", "AÇOUGUE", "BRASÍLIA", "ATO CONTRA O FASCISMO HIPOTÉTICO"];
+
+/** o grito quando ele "derrota" o fascismo hipotético */
+export const FASCISMO_TEXTS = [
+  "DERROTEI O FASCISMO!",
+  "DEMOCRACIA SALVA!",
+  "O AMOR VENCEU!",
+  "NÃO PASSARÁ!",
+  "MAIS UM PRA CONTA!",
+  "SALVEI O BRASIL DE NOVO!",
+];
+
+/** e a verdade logo embaixo */
+export const HIPOTETICO_TEXTS = [
+  "(era hipotético)",
+  "(não tinha ninguém)",
+  "(era um poste)",
+  "(era o vizinho cortando a grama)",
+  "(era uma sacola no vento)",
+  "(era o sogro pedindo a conta)",
+  "(era um lençol no varal)",
+];
 
 export const IMPOSTO_TEXTS = [
   "TAXA DAS|BLUSINHAS",
@@ -73,6 +98,7 @@ export const TALK_LINES: string[][] = [
   ["Calma! Tô em estudo."],
   ["Semana que vem", "eu chego. Confia."],
   ["Pelo menos teve", "a cervejinha, né?"],
+  ["Primeiro a gente", "derrota o fascismo!"],
 ];
 
 export const DEATH_QUOTES: Record<DeathBy, string[]> = {
